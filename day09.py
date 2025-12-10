@@ -127,17 +127,30 @@ def part2_try2(tiles):
             (xjm1,yjm1) = tiles[j-1]
             if xmin is not None and xj < xmin or xmax is not None and xj > xmax or ymin is not None and yj < ymin or ymax is not None and yj > ymax:
                 continue # Point can't be the other corner from point i - it is outside of established bounds
-            dx = xj - xi
-            dy = yj - yi
+            dx = xj - xjm1
+            dy = yj - yjm1
             if turning_direction(tiles, j): #Convex 
                 if dx == 0:
                     if dy < 0:
-                        xmin = 
-
-
-                pass
+                        pass
+                    else:
+                        pass
+                else:
+                    if dy < 0:
+                        pass
+                    else:
+                        pass
             else: # Not convex
-                pass
+                if dx == 0:
+                    if dy < 0:
+                        xmin = xj
+                    else:
+                        xmax = xj
+                else: # dy == 0
+                    if dx < 0:
+                        ymin = yj
+                    else:
+                        ymax = yj
             
             for k in range(len(tiles)):
                 kp1 = k + 1
